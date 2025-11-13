@@ -51,5 +51,36 @@ namespace CollectWordsTest
 			//Assert
 			Assert.AreEqual(msgExpected, msgActual);
 		}
+
+		[TestMethod]
+		public void TestClearMethod()
+		{
+			//Arrange
+			ChromeOptions options = new ChromeOptions();
+			options.AddArguments("--headless=new");
+			IWebDriver driver = new ChromeDriver(options);
+			driver.Navigate().GoToUrl("http://127.0.0.1:5500/index.html");
+
+			//Act
+			IWebElement input = driver.FindElement(By.Id("inputField"));
+			IWebElement save = driver.FindElement(By.Id("btnSave"));
+			IWebElement show = driver.FindElement(By.Id("btnShow"));
+			IWebElement clear = driver.FindElement(By.Id("btnClear"));
+
+			input.Clear();
+			input.SendKeys("Start"); save.Click();
+			input.SendKeys("Next"); save.Click();
+			input.SendKeys("End"); save.Click();
+			clear.Click();
+			show.Click();
+
+			IWebElement message = driver.FindElement(By.Id("message"));
+
+			var msgExpected = "";
+			var msgActual = message.Text;
+
+			//Assert
+			Assert.AreEqual(msgExpected, msgActual);
+		}
 	}
 }
